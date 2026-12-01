@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="《商务汉语精读 A》期中错题讲评。30份答卷的逐题统计、参考答案、订正要点与随堂练习。">
+<title>期中错题讲评 · 商务汉语精读 A</title>
+<style>
+  :root {
+    color-scheme: light;
+    --navy: #18374a; --teal: #155f53; --teal-pale: #e8f5ef; --ink: #192f3a;
+    --muted: #536873; --paper: #fffefa; --canvas: #edf1ef; --line: #d9e3df;
+    --edge: clamp(.75rem,3.2vw,2.5rem);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0; height: 100vh; height: 100dvh; display: grid;
+    grid-template-rows: auto auto minmax(0,1fr) auto;
+    background: var(--canvas); color: var(--ink);
+  }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:disabled { cursor: default; opacity: .44; }
+  button:focus-visible, a:focus-visible { outline: 3px solid #bd741d; outline-offset: 3px; }
+  h1:focus, h2:focus { outline: none; }
+  a { color: inherit; }
+  h1, h2, h3, p, ul, dl { margin: 0; }
+  .bar, .chapter-bar, .toolbar {
+    padding-inline: var(--edge); display: flex; align-items: center;
+  }
+  .bar { background: var(--navy); color: white; justify-content: space-between; gap: .65rem; min-height: 3.4rem; }
+  .back { white-space: nowrap; text-decoration: none; font-size: .9rem; }
+  .back:hover { text-decoration: underline; }
+  .bar-actions { display: flex; gap: .45rem; }
+  .bar button, .toolbar button, .dialog-close {
+    min-height: 2.45rem; border: 1px solid var(--line); border-radius: .55rem;
+    padding: .38rem .8rem; background: var(--paper);
+  }
+  .bar button { background: #294c60; color: white; border-color: #63818d; font-size: .9rem; white-space: nowrap; }
+  .bar button:hover { background: #3b6071; }
+  .chapter-bar {
+    background: var(--paper); padding-block: .45rem; gap: .45rem; overflow-x: auto;
+    border-bottom: 1px solid var(--line); scrollbar-width: thin;
+  }
+  .chapter-bar button {
+    min-height: 2.15rem; border: 1px solid transparent; border-radius: .5rem;
+    background: transparent; color: var(--muted); flex: 0 0 auto; padding: .35rem .7rem; font-size: .88rem;
+  }
+  .chapter-bar button:hover { background: var(--canvas); }
+  .chapter-bar button[aria-current="true"] { color: var(--teal); background: var(--teal-pale); border-color: #c1dbd1; font-weight: 700; }
+  main { min-width: 0; overflow: auto; padding: clamp(.55rem,2vh,1.4rem) var(--edge); overscroll-behavior: contain; }
+  .slide {
+    position: relative; display: flex; flex-direction: column; justify-content: center;
+    gap: clamp(.65rem,1.8vh,1.3rem); margin-inline: auto; min-height: 100%; width: min(100%,79rem);
+    padding: clamp(1rem,4vh,3.2rem) clamp(1.1rem,5vw,4.8rem);
+    background: var(--paper); border: 1px solid var(--line); border-radius: 1rem;
+    border-top: .28rem solid var(--teal); box-shadow: 0 .25rem 1.15rem #213b3409;
+    font-size: clamp(1.02rem,2.05vw,1.52rem); line-height: 1.55;
+  }
+  .slide h1 { color: var(--navy); font-size: clamp(2.3rem,6.7vw,5.6rem); line-height: 1.08; letter-spacing: -.035em; }
+  .slide h2 { color: var(--navy); font-size: clamp(1.8rem,4.3vw,3.75rem); line-height: 1.14; }
+  .slide h3 { font-size: 1em; color: var(--navy); }
+  .kicker { color: var(--teal); font-size: clamp(.87rem,1.4vw,1.16rem); font-weight: 700; }
+  .summary { color: var(--muted); }
+  .prompts, .reveal, .model {
+    padding: clamp(.7rem,1.9vh,1.3rem) clamp(.85rem,2.8vw,2.1rem);
+    border-radius: .72rem; background: #f0f3f7;
+  }
+  .prompts { font-size: clamp(1.12rem,2.53vw,2rem); line-height: 1.46; }
+  .source, .stats { font-size: .72em; color: var(--muted); }
+  .stats { display: flex; flex-wrap: wrap; column-gap: 1rem; row-gap: .15rem; }
+  .reveal { background: var(--teal-pale); border-inline-start: .22rem solid var(--teal); }
+  .reveal strong { color: var(--teal); }
+  .reveal > * + * { margin-top: .36rem; }
+  .alternatives { font-size: .72em; margin-top: .52rem; }
+  .scores { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; }
+  .scores button {
+    background: #f4f8f5; border: 1px solid var(--line); color: var(--navy);
+    padding: .7rem .9rem; min-width: 0; text-align: left; border-radius: .62rem; line-height: 1.32;
+  }
+  .scores button:hover { background: var(--teal-pale); border-color: #9abeb1; }
+  .scores strong { display: block; font-size: clamp(1.55rem,3.4vw,2.66rem); color: var(--teal); font-variant-numeric: tabular-nums; }
+  .scores span { font-size: .76em; }
+  .rubric { padding-inline-start: 1.15em; font-size: .86em; }
+  .rubric li + li { margin-top: .25rem; }
+  .model { font-size: .87em; }
+  .model p + p { margin-top: .32rem; }
+  .slide[data-chapter="5"] {
+    padding-block: clamp(.9rem,2vh,1.6rem);
+    gap: clamp(.45rem,1.1vh,.75rem);
+  }
+  .slide[data-chapter="5"] .prompts { font-size: clamp(1.12rem,2.1vw,1.62rem); }
+  #answer-exercise-5 .model { padding: 0; background: transparent; }
+  @media (min-width: 900px) {
+    #answer-exercise-5 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.3rem; }
+    #answer-exercise-5 .model + .model { margin: 0; border-inline-start: 1px solid #bcd6cb; padding-inline-start: 1.3rem; }
+  }
+  @media (min-width: 751px) and (max-height: 760px) {
+    .slide { padding-block: 1rem; gap: .55rem; }
+    .slide h2 { font-size: clamp(1.8rem,3.45vw,3rem); }
+    .prompts { font-size: clamp(1.12rem,2.22vw,1.7rem); }
+  }
+  .toolbar {
+    background: var(--paper); border-top: 1px solid var(--line);
+    padding-block: .5rem; gap: .45rem; justify-content: center;
+  }
+  .toolbar button { font-size: .93rem; white-space: nowrap; }
+  .toolbar button:hover:not(:disabled) { background: var(--canvas); }
+  .toolbar #answer { background: var(--teal); border-color: var(--teal); color: white; min-width: 6.5rem; }
+  .toolbar #answer:hover:not(:disabled) { background: #114e45; }
+  .count { min-width: 4.4rem; text-align: center; font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  dialog {
+    width: min(calc(100% - 1.3rem), 53rem); max-height: min(88dvh, 52rem); padding: 0;
+    color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: .8rem;
+  }
+  dialog::backdrop { background: #0b242c9a; }
+  .dialog-head {
+    display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+    position: sticky; top: 0; padding: .8rem 1rem; background: var(--paper); border-bottom: 1px solid var(--line);
+  }
+  .dialog-head h2 { font-size: clamp(1.15rem,3vw,1.55rem); color: var(--navy); }
+  .dialog-body { padding: .8rem 1rem 1.1rem; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .92rem; }
+  th,td { padding: .4rem .55rem; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+  th { color: var(--navy); background: #eef3f6; }
+  th:first-child,td:first-child { text-align: left; }
+  td button { background: transparent; padding: .18rem .2rem; border: 0; color: var(--teal); text-decoration: underline; text-underline-offset: .22em; }
+  .table-note { margin-top: .85rem; font-size: .87rem; color: var(--muted); }
+  @media (max-width: 600px) {
+    .slide { justify-content: flex-start; border-radius: .65rem; }
+    .bar { min-height: 3.15rem; }
+    .bar button { padding-inline: .53rem; }
+    .chapter-bar button { padding-inline: .45rem; }
+    .scores { grid-template-columns: 1fr; gap: .45rem; }
+    .scores button { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    .scores strong { flex-shrink: 0; }
+    .toolbar { padding-inline: .4rem; gap: .34rem; }
+    .toolbar button { padding-inline: .56rem; }
+    .toolbar #answer { min-width: 5.2rem; }
+    .count { min-width: 3.5rem; font-size: .79rem; }
+  }
+  @media (max-height: 520px) {
+    .slide { justify-content: flex-start; }
+    .bar, .toolbar { min-height: auto; }
+    .bar button, .toolbar button { min-height: 2rem; }
+  }
+  @media print {
+    body, main { height: auto; display: block; overflow: visible; background: white; }
+    .bar, .chapter-bar, .toolbar, dialog { display: none !important; }
+    main { padding: 0; }
+    .slide, .slide[hidden] { display: block !important; min-height: 0; box-shadow: none; break-after: page; }
+    .slide > * + * { margin-top: 1rem; }
+    .reveal[hidden] { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="back" href="../teaching.html#courses-now">← 返回教学</a>
+  <div class="bar-actions">
+    <button type="button" id="statistics">逐题失分表</button>
+    <button type="button" id="fullscreen" aria-keyshortcuts="F">全屏</button>
+  </div>
+</header>
+<nav class="chapter-bar" aria-label="按试卷大题跳转">
+  <button type="button" data-jump="cover" data-chapter="0" aria-current="true">概览</button>
+  <button type="button" data-jump="q-1-1" data-chapter="1">选词填空</button>
+  <button type="button" data-jump="q-2-1" data-chapter="2">词语辨析</button>
+  <button type="button" data-jump="q-3-1" data-chapter="3">完成句子</button>
+  <button type="button" data-jump="q-4-1" data-chapter="4">课后理解</button>
+  <button type="button" data-jump="q-5-1" data-chapter="5">作文</button>
+</nav>
+<main id="deck">
+  <article class="slide" id="cover" data-chapter="0">
+<p class="kicker">商务汉语精读 A　/　第1、2课</p>
+<h1 tabindex="-1">期中错题讲评</h1><p class="summary">30份答卷（正考27份、补考3份）　全班平均78.15分</p><p>全班累计失分655.5分。按失分合计，前三题是</p>
+<div class="scores"><button type="button" data-jump="q-5-1"><strong>85 分</strong><span>五　作文</span></button><button type="button" data-jump="q-3-3"><strong>62 分</strong><span>三3　完成句子</span></button><button type="button" data-jump="q-2-2"><strong>57.5 分</strong><span>二2　词语辨析</span></button></div><p class="source">按各题满分折算，完成句子第3题的失分率最高（41.3%）。</p>
+  </article>
+  <article class="slide" id="q-1-1" data-chapter="1" hidden>
+<p class="kicker">一1　选词填空</p>
+<h2 tabindex="-1">父母与孩子</h2>
+<p class="source">原卷词框　贡献、从容、期望</p>
+<div class="prompts"><p>中国的父母都____自己的孩子能成为一个优秀的成功者。</p></div>
+<p class="stats"><span>失分 15 分</span><span>3 人未满分</span><span>3 人得零分</span></p>
+<div class="reveal" id="answer-q-1-1" data-answer hidden>
+<p><strong>参考答案</strong>　期望</p>
+<p><strong>讲评</strong>　“期望”在这里表示对孩子未来的希望。后面可以接“自己的孩子能……”。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第1课 p8（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-1-2" data-chapter="1" hidden>
+<p class="kicker">一2　选词填空</p>
+<h2 tabindex="-1">为公司发展</h2>
+<p class="source">原卷词框　贡献、从容、期望</p>
+<div class="prompts"><p>他是我们公司的老员工，为公司的发展做出了很大____。</p></div>
+<p class="stats"><span>失分 15 分</span><span>3 人未满分</span><span>3 人得零分</span></p>
+<div class="reveal" id="answer-q-1-2" data-answer hidden>
+<p><strong>参考答案</strong>　贡献</p>
+<p><strong>讲评</strong>　圈出“为……发展”和“做出了”，读出完整搭配“为公司的发展做出贡献”。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第1课 p9（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-1-3" data-chapter="1" hidden>
+<p class="kicker">一3　选词填空</p>
+<h2 tabindex="-1">形势紧张</h2>
+<p class="source">原卷词框　贡献、从容、期望</p>
+<div class="prompts"><p>虽然形势很紧张，但他表现得非常____。</p></div>
+<p class="stats"><span>失分 19 分</span><span>5 人未满分</span><span>3 人得零分</span></p>
+<div class="reveal" id="answer-q-1-3" data-answer hidden>
+<p><strong>参考答案</strong>　从容</p>
+<p><strong>讲评</strong>　“虽然……但……”前后有转折。局势紧张，人却镇定。写完检查“从、容”两字。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第1课 p15（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-1-4" data-chapter="1" hidden>
+<p class="kicker">一4　选词填空</p>
+<h2 tabindex="-1">处理问题</h2>
+<p class="source">原卷词框　保密、尽快、签订</p>
+<div class="prompts"><p>您请放心，我们公司一定会____处理你说的这个问题。</p></div>
+<p class="stats"><span>失分 25 分</span><span>5 人未满分</span><span>5 人得零分</span></p>
+<div class="reveal" id="answer-q-1-4" data-answer hidden>
+<p><strong>参考答案</strong>　尽快</p>
+<p><strong>讲评</strong>　尽快处理说的是速度。连读本组三句，签订对应协议，保密对应还未公布的消息。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第2课 p25（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-1-5" data-chapter="1" hidden>
+<p class="kicker">一5　选词填空</p>
+<h2 tabindex="-1">合作协议</h2>
+<p class="source">原卷词框　保密、尽快、签订</p>
+<div class="prompts"><p>两家公司商谈了很久才终于在公平公正的基础上____了合作协议。</p></div>
+<p class="stats"><span>失分 15 分</span><span>3 人未满分</span><span>3 人得零分</span></p>
+<div class="reveal" id="answer-q-1-5" data-answer hidden>
+<p><strong>参考答案</strong>　签订</p>
+<p><strong>讲评</strong>　“合作协议”提示前面要用表示达成协议的动作。常用“签订协议”“签订合同”。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第2课 p25（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-1-6" data-chapter="1" hidden>
+<p class="kicker">一6　选词填空</p>
+<h2 tabindex="-1">消息公布前</h2>
+<p class="source">原卷词框　保密、尽快、签订</p>
+<div class="prompts"><p>我告诉你的这个消息在正式公布之前，还请你严加____。</p></div>
+<p class="stats"><span>失分 35 分</span><span>7 人未满分</span><span>7 人得零分</span></p>
+<div class="reveal" id="answer-q-1-6" data-answer hidden>
+<p><strong>参考答案</strong>　保密</p>
+<p><strong>讲评</strong>　抓住“正式公布之前”和“严加”。消息还不能公开，所以要“严加保密”。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第2课 p25（印刷页码）</p>
+  </article>
+  <article class="slide" id="exercise-1" data-chapter="1" hidden>
+<p class="kicker">选词填空</p>
+<h2 tabindex="-1">随堂练习</h2>
+<p class="source">新编练习</p>
+<div class="prompts"><p>把三个词放回搭配。尽快、签订、保密</p>
+<p>____处理合同问题　　____合作协议　　对未公布的消息____</p></div>
+<div class="reveal" id="answer-exercise-1" data-answer hidden>
+<p>核对　尽快处理、签订合作协议、对消息保密。</p>
+</div>
+  </article>
+  <article class="slide" id="q-2-1" data-chapter="2" hidden>
+<p class="kicker">二1　词语辨析</p>
+<h2 tabindex="-1">仍然____松懈</h2>
+
+<div class="prompts"><p>他成绩虽然已经很好了，但在学习上仍然____松懈。</p></div>
+<p class="stats"><span>失分 47.5 分</span><span>10 人未满分</span><span>9 人得零分</span></p>
+<div class="reveal" id="answer-q-2-1" data-answer hidden>
+<p><strong>参考答案</strong>　毫不</p>
+<p><strong>讲评</strong>　“毫不松懈”就是“一点儿也不松懈”。把“一点儿也不”放回去读。答题时写完整的两个字。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第1课 p15（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-2-2" data-chapter="2" hidden>
+<p class="kicker">二2　词语辨析</p>
+<h2 tabindex="-1">至今____头绪</h2>
+
+<div class="prompts"><p>我对这个问题至今____头绪。</p></div>
+<p class="stats"><span>失分 57.5 分</span><span>12 人未满分</span><span>11 人得零分</span></p>
+<div class="reveal" id="answer-q-2-2" data-answer hidden>
+<p><strong>参考答案</strong>　毫无</p>
+<p><strong>讲评</strong>　“毫无头绪”就是“一点儿头绪也没有”。先试着用“没有一点儿”改说，再选“毫无”。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第1课 p15（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-2-3" data-chapter="2" hidden>
+<p class="kicker">二3　词语辨析</p>
+<h2 tabindex="-1">招生分数</h2>
+
+<div class="prompts"><p>我们学校的____分数明显高于其他学校。</p></div>
+<p class="stats"><span>失分 30 分</span><span>6 人未满分</span><span>6 人得零分</span></p>
+<div class="reveal" id="answer-q-2-3" data-answer hidden>
+<p><strong>参考答案</strong>　录取</p>
+<p><strong>讲评</strong>　学校招生常说“录取”，例如“录取分数”。公司决定聘用求职者，可说“录用”。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第2课 p26（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-2-4" data-chapter="2" hidden>
+<p class="kicker">二4　词语辨析</p>
+<h2 tabindex="-1">教育领域</h2>
+
+<div class="prompts"><p>这名退休老教师将自己的一生都投入到了祖国的教育____中。</p></div>
+<p class="stats"><span>失分 45 分</span><span>9 人未满分</span><span>9 人得零分</span></p>
+<div class="reveal" id="answer-q-2-4" data-answer hidden>
+<p><strong>参考答案</strong>　事业</p>
+<p><strong>讲评</strong>　“祖国的教育事业”指长期投入的工作领域。说个人从事什么工作，可以用“职业”，如“教师是他的职业”。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第2课 p33（印刷页码）</p>
+  </article>
+  <article class="slide" id="exercise-2" data-chapter="2" hidden>
+<p class="kicker">词语辨析</p>
+<h2 tabindex="-1">随堂练习</h2>
+<p class="source">新编练习</p>
+<div class="prompts"><p>二选一。毫不／毫无</p>
+<p>面对突然的提问，她____慌张。　这个回答对我____帮助。</p></div>
+<div class="reveal" id="answer-exercise-2" data-answer hidden>
+<p>核对　毫不慌张＝一点儿也不慌张。毫无帮助＝一点儿帮助也没有。</p>
+</div>
+  </article>
+  <article class="slide" id="q-3-1" data-chapter="3" hidden>
+<p class="kicker">三1　完成句子</p>
+<h2 tabindex="-1">给感冒的人提建议</h2>
+
+<div class="prompts"><p>你现在感冒很严重，____。（最好）</p></div>
+<p class="stats"><span>失分 29 分</span><span>9 人未满分</span><span>5 人得零分</span></p>
+<div class="reveal" id="answer-q-3-1" data-answer hidden>
+<p><strong>参考答案</strong>　你最好去看医生。</p>
+<p><strong>讲评</strong>　先想一个对感冒有帮助的动作，再用“你最好＋动作”。“你最好多休息”也成立。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第1课 p16（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-3-2" data-chapter="3" hidden>
+<p class="kicker">三2　完成句子</p>
+<h2 tabindex="-1">您尽管说</h2>
+
+<div class="prompts"><p>例：有什么需要帮忙的，您尽管说。<br>____，您尽管说。</p></div>
+<p class="stats"><span>失分 41 分</span><span>11 人未满分</span><span>6 人得零分</span></p>
+<div class="reveal" id="answer-q-3-2" data-answer hidden>
+<p><strong>参考答案</strong>　有什么问题</p>
+<p><strong>讲评</strong>　前半句给对方一个开口的理由。补上后读整句“有什么问题，您尽管说”。也可以用“如果您有什么要求”起句。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第2课 p26（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-3-3" data-chapter="3" hidden>
+<p class="kicker">三3　完成句子</p>
+<h2 tabindex="-1">用“不妨”提建议</h2>
+
+<div class="prompts"><p>既然大家都说这个办法好，____。（用“不妨”完成）</p></div>
+<p class="stats"><span>失分 62 分</span><span>14 人未满分</span><span>12 人得零分</span></p>
+<div class="reveal" id="answer-q-3-3" data-answer hidden>
+<p><strong>参考答案</strong>　我们不妨试一试。</p>
+<p><strong>讲评</strong>　前半句给了理由，后半句要提一个可以做的动作。“不妨＋试一试／用这个办法”。只写“不妨”时，别人还不知道你建议做什么。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第2课 p32（印刷页码）</p>
+  </article>
+  <article class="slide" id="exercise-3" data-chapter="3" hidden>
+<p class="kicker">完成句子</p>
+<h2 tabindex="-1">随堂练习</h2>
+<p class="source">新编练习</p>
+<div class="prompts"><p>两人接句，每人说一个不同的动作。</p>
+<p>既然大家都说这个办法好，咱们不妨________。</p></div>
+<div class="reveal" id="answer-exercise-3" data-answer hidden>
+<p>核对示例　先在小组里试一次／明天请同事一起试试。接回前半句，意思清楚即可。</p>
+</div>
+<p class="source">完成句子每题5分。指定表达或前后衔接3分，情境合适1分，整句完整清楚1分。</p>
+  </article>
+  <article class="slide" id="q-4-1" data-chapter="4" hidden>
+<p class="kicker">四1　课后理解</p>
+<h2 tabindex="-1">核对专业</h2>
+
+<div class="prompts"><p>小王毕业于对外经济贸易大学，专业是国际金融。（　）</p></div>
+<p class="stats"><span>失分 15 分</span><span>3 人未满分</span><span>3 人得零分</span></p>
+<div class="reveal" id="answer-q-4-1" data-answer hidden>
+<p><strong>参考答案</strong>　错。</p>
+<p><strong>讲评</strong>　学校对，专业是“国际经济与贸易”。一句里有两个信息，两个都要核对。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第1课 p3（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-4-2" data-chapter="4" hidden>
+<p class="kicker">四2　课后理解</p>
+<h2 tabindex="-1">核对外语</h2>
+
+<div class="prompts"><p>小王的外语能力比较好，他精通英语和法语。（　）</p></div>
+<p class="stats"><span>失分 0 分</span><span>0 人未满分</span><span>0 人得零分</span></p>
+<div class="reveal" id="answer-q-4-2" data-answer hidden>
+<p><strong>参考答案</strong>　错。</p>
+<p><strong>讲评</strong>　本题全班满分。原文说他能用英语沟通，还学过一点儿德语。注意语言种类和程度。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第1课 p3（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-4-3" data-chapter="4" hidden>
+<p class="kicker">四3　课后理解</p>
+<h2 tabindex="-1">应聘的动机</h2>
+
+<div class="prompts"><p>小王是怎么想到去新锐公司应聘的？</p></div>
+<p class="stats"><span>失分 37 分</span><span>12 人未满分</span><span>3 人得零分</span></p>
+<div class="reveal" id="answer-q-4-3" data-answer hidden>
+<p><strong>参考答案</strong>　他在网上看到招聘启事，觉得岗位与自己的专业对口。</p>
+<p><strong>讲评</strong>　来源2分，原因3分。4份只答到来源，5份只答到原因。先找“看到招聘启事”，再找“岗位对口／合适或因此感兴趣”。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第1课 p3（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-4-4" data-chapter="4" hidden>
+<p class="kicker">四4　课后理解</p>
+<h2 tabindex="-1">谁是考官</h2>
+
+<div class="prompts"><p>面试小王的考官都有谁？</p></div>
+<p class="stats"><span>失分 42.5 分</span><span>9 人未满分</span><span>8 人得零分</span></p>
+<div class="reveal" id="answer-q-4-4" data-answer hidden>
+<p><strong>参考答案</strong>　高副总经理、人力资源部张经理。</p>
+<p><strong>讲评</strong>　“都有谁”要列全两位，每位2.5分。回到会话开头找人。小王是应聘者，新锐公司是公司名。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第1课 p3（印刷页码）</p>
+  </article>
+  <article class="slide" id="q-4-5" data-chapter="4" hidden>
+<p class="kicker">四5　课后理解</p>
+<h2 tabindex="-1">未出现的话题</h2>
+
+<div class="prompts"><p>下列问题中，哪一个没有在面试过程中出现？</p><p class="alternatives">A．选择工作的动机　B．工作经验　C．教育背景<br>D．工资　E．恋爱经历　F．外语水平</p></div>
+<p class="stats"><span>失分 40 分</span><span>8 人未满分</span><span>8 人得零分</span></p>
+<div class="reveal" id="answer-q-4-5" data-answer hidden>
+<p><strong>参考答案</strong>　E．恋爱经历。</p>
+<p><strong>讲评</strong>　圈出“没有”。回到会话找动机、工作经验、教育背景、工资和外语水平，逐个排除后填 E。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第1课 p4（印刷页码）</p>
+  </article>
+  <article class="slide" id="exercise-4" data-chapter="4" hidden>
+<p class="kicker">课后理解</p>
+<h2 tabindex="-1">回到会话找证据</h2>
+<p class="source">原卷订正</p>
+<div class="prompts"><p>回原卷第3页圈证据。</p>
+<p>圈两位考官，在“招聘启事”和“岗位对口”下面划线，再合上试卷回答四3、四4。</p></div>
+  </article>
+  <article class="slide" id="q-5-1" data-chapter="5" hidden>
+<p class="kicker">五　看谁写得好</p>
+<h2 tabindex="-1">入职自我介绍</h2>
+<p class="prompts">假如你现在刚到一个公司工作，怎么向同事们介绍自己呢？<br>请写下来并向周围的朋友介绍自己。</p>
+<p class="stats"><span>失分 85 分</span><span>22 人未满分</span><span>5 人得零分</span></p>
+<div class="reveal" id="answer-q-5-1" data-answer hidden>
+<h3>评分分项</h3><ul class="rubric"><li><strong>内容（4分）</strong>　说给新同事听。说明自己是谁、刚来工作，或谈谈接下来的工作。根据自己的内容选择要写的信息。　全班失30分</li>
+<li><strong>语言（4分）</strong>　先写能说清楚的短句，检查称呼、词语搭配和句子有没有写完。　全班失40分</li>
+<li><strong>得体与连贯（2分）</strong>　按听者容易理解的顺序说清楚。可以从问候说到个人背景，再说今后怎么合作。　全班失15分</li></ul>
+<p class="source">25份有得分的作文中，17份语言项未满分。原题对字数、句数和必写信息没有硬性要求。</p>
+</div>
+<p class="source">《新商务汉语精读教程（上册）》第2课 p34（印刷页码）</p>
+  </article>
+  <article class="slide" id="exercise-5" data-chapter="5" hidden>
+<p class="kicker">作文</p>
+<h2 tabindex="-1">写给新同事的介绍</h2>
+<div class="prompts"><p>写一小段给新同事的介绍，再读给同桌听。</p>
+<p>互查三件事。听得出是刚加入公司吗？每句话说完了吗？按这个顺序容易听懂吗？</p></div>
+<div class="reveal" id="answer-exercise-5" data-answer hidden>
+<div class="model"><h3>课堂改写（新编例句）</h3><p>写成了求职面试　把“我来应聘这个岗位”改成“今天是我来公司工作的第一天，很高兴和大家一起工作”。</p><p>只开了头　从“大家好，我叫林安”接到“我刚加入销售部。以后请大家多多指教”。</p><p>“请教”与“指教”　主动问同事，可以说“我想向您请教”。请同事给意见，可以说“请您多多指教”。</p></div>
+<div class="model"><h3>参考答案中的示例</h3><p>大家好，我叫林安，今天是我到公司工作的第一天。我希望尽快熟悉工作，和大家一起把工作做好。今后还请大家多多指教。</p></div>
+</div>
+  </article>
+</main>
+<nav class="toolbar" aria-label="课件控制">
+  <button type="button" id="previous" aria-keyshortcuts="ArrowLeft" disabled>上一页</button>
+  <span class="count" id="progress" aria-live="polite">1 / 25</span>
+  <button type="button" id="answer" aria-keyshortcuts="Space" disabled>显示答案</button>
+  <button type="button" id="next" aria-keyshortcuts="ArrowRight">下一页</button>
+</nav>
+<dialog id="statistics-dialog" aria-labelledby="statistics-title">
+  <div class="dialog-head">
+    <h2 id="statistics-title">逐题失分表</h2>
+    <form method="dialog"><button class="dialog-close" type="submit">关闭</button></form>
+  </div>
+  <div class="dialog-body">
+    <div class="table-wrap">
+      <table aria-label="30份答卷逐题失分统计">
+        <thead><tr><th scope="col">题目</th><th scope="col">失分合计</th><th scope="col">未满分人数</th><th scope="col">零分人数</th><th scope="col">失分率</th></tr></thead>
+        <tbody>
+          <tr><td><button type="button" data-jump="q-1-1">一1　父母与孩子</button></td><td>15分</td><td>3</td><td>3</td><td>10.0%</td></tr>
+          <tr><td><button type="button" data-jump="q-1-2">一2　为公司发展</button></td><td>15分</td><td>3</td><td>3</td><td>10.0%</td></tr>
+          <tr><td><button type="button" data-jump="q-1-3">一3　形势紧张</button></td><td>19分</td><td>5</td><td>3</td><td>12.7%</td></tr>
+          <tr><td><button type="button" data-jump="q-1-4">一4　处理问题</button></td><td>25分</td><td>5</td><td>5</td><td>16.7%</td></tr>
+          <tr><td><button type="button" data-jump="q-1-5">一5　合作协议</button></td><td>15分</td><td>3</td><td>3</td><td>10.0%</td></tr>
+          <tr><td><button type="button" data-jump="q-1-6">一6　消息公布前</button></td><td>35分</td><td>7</td><td>7</td><td>23.3%</td></tr>
+          <tr><td><button type="button" data-jump="q-2-1">二1　仍然____松懈</button></td><td>47.5分</td><td>10</td><td>9</td><td>31.7%</td></tr>
+          <tr><td><button type="button" data-jump="q-2-2">二2　至今____头绪</button></td><td>57.5分</td><td>12</td><td>11</td><td>38.3%</td></tr>
+          <tr><td><button type="button" data-jump="q-2-3">二3　招生分数</button></td><td>30分</td><td>6</td><td>6</td><td>20.0%</td></tr>
+          <tr><td><button type="button" data-jump="q-2-4">二4　教育领域</button></td><td>45分</td><td>9</td><td>9</td><td>30.0%</td></tr>
+          <tr><td><button type="button" data-jump="q-3-1">三1　给感冒的人提建议</button></td><td>29分</td><td>9</td><td>5</td><td>19.3%</td></tr>
+          <tr><td><button type="button" data-jump="q-3-2">三2　您尽管说</button></td><td>41分</td><td>11</td><td>6</td><td>27.3%</td></tr>
+          <tr><td><button type="button" data-jump="q-3-3">三3　用“不妨”提建议</button></td><td>62分</td><td>14</td><td>12</td><td>41.3%</td></tr>
+          <tr><td><button type="button" data-jump="q-4-1">四1　核对专业</button></td><td>15分</td><td>3</td><td>3</td><td>10.0%</td></tr>
+          <tr><td><button type="button" data-jump="q-4-2">四2　核对外语</button></td><td>0分</td><td>0</td><td>0</td><td>0.0%</td></tr>
+          <tr><td><button type="button" data-jump="q-4-3">四3　应聘的动机</button></td><td>37分</td><td>12</td><td>3</td><td>24.7%</td></tr>
+          <tr><td><button type="button" data-jump="q-4-4">四4　谁是考官</button></td><td>42.5分</td><td>9</td><td>8</td><td>28.3%</td></tr>
+          <tr><td><button type="button" data-jump="q-4-5">四5　未出现的话题</button></td><td>40分</td><td>8</td><td>8</td><td>26.7%</td></tr>
+          <tr><td><button type="button" data-jump="q-5-1">五　入职自我介绍</button></td><td>85分</td><td>22</td><td>5</td><td>28.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">正考27份、补考3份。失分率为该题全班失分除以该题全班满分。未满分包含部分得分和零分。</p>
+  </div>
+</dialog>
+<script>
+  (() => {
+    'use strict';
+    const deck = document.getElementById('deck');
+    const slides = [...deck.querySelectorAll('.slide')];
+    const chapters = [...document.querySelectorAll('.chapter-bar button')];
+    const prev = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const answer = document.getElementById('answer');
+    const progress = document.getElementById('progress');
+    const fullscreen = document.getElementById('fullscreen');
+    const dialog = document.getElementById('statistics-dialog');
+    let current = 0;
+
+    function answerPanel() {
+      return slides[current].querySelector('[data-answer]');
+    }
+
+    function syncAnswer() {
+      const panel = answerPanel();
+      answer.disabled = !panel;
+      answer.textContent = panel && !panel.hidden ? '收起答案' : '显示答案';
+      if (panel) {
+        answer.setAttribute('aria-controls', panel.id);
+        answer.setAttribute('aria-expanded', String(!panel.hidden));
+      } else {
+        answer.removeAttribute('aria-controls');
+        answer.removeAttribute('aria-expanded');
+      }
+    }
+
+    function show(index, focusHeading = false) {
+      if (!Number.isInteger(index) || index < 0 || index >= slides.length) return;
+      current = index;
+      slides.forEach((slide, i) => { slide.hidden = i !== current; });
+      const slide = slides[current];
+      deck.scrollTop = 0;
+      if (location.hash !== '#' + slide.id) history.replaceState(null, '', '#' + slide.id);
+      chapters.forEach(button => {
+        if (button.dataset.chapter === slide.dataset.chapter) {
+          button.setAttribute('aria-current', 'true');
+          button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        } else {
+          button.removeAttribute('aria-current');
+        }
+      });
+      prev.disabled = current === 0;
+      next.disabled = current === slides.length - 1;
+      progress.textContent = (current + 1) + ' / ' + slides.length;
+      syncAnswer();
+      if (focusHeading) slide.querySelector('h1, h2').focus({ preventScroll: true });
+    }
+
+    function go(id, focusHeading) {
+      show(slides.findIndex(slide => slide.id === id), focusHeading);
+    }
+
+    function toggleAnswer() {
+      const panel = answerPanel();
+      if (!panel) return;
+      panel.hidden = !panel.hidden;
+      syncAnswer();
+      if (!panel.hidden && panel.getBoundingClientRect().bottom > deck.getBoundingClientRect().bottom) {
+        panel.scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    async function toggleFullscreen() {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (document.fullscreenEnabled) await document.documentElement.requestFullscreen();
+      } catch {
+        fullscreen.textContent = '全屏不可用';
+      }
+    }
+
+    prev.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    answer.addEventListener('click', toggleAnswer);
+    fullscreen.hidden = !document.fullscreenEnabled;
+    fullscreen.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', () => {
+      fullscreen.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
+    });
+    document.getElementById('statistics').addEventListener('click', () => dialog.showModal());
+    document.addEventListener('click', event => {
+      const button = event.target.closest('button[data-jump]');
+      if (!button) return;
+      if (dialog.open) dialog.close();
+      go(button.dataset.jump, true);
+    });
+    document.addEventListener('keydown', event => {
+      if (dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const key = event.key;
+      if (key === 'ArrowRight' || key === 'PageDown') show(current + 1);
+      else if (key === 'ArrowLeft' || key === 'PageUp') show(current - 1);
+      else if (key === 'Home') show(0);
+      else if (key === 'End') show(slides.length - 1);
+      else if (key.toLowerCase() === 'f') toggleFullscreen();
+      else if (key === ' ' && !event.target.closest('button, a')) {
+        if (answerPanel()?.hidden) toggleAnswer();
+        else show(current + 1);
+      } else return;
+      event.preventDefault();
+    });
+    window.addEventListener('hashchange', () => go(location.hash.slice(1), true));
+    const first = slides.findIndex(slide => '#' + slide.id === location.hash);
+    show(first < 0 ? 0 : first);
+  })();
+</script>
+</body>
+</html>
