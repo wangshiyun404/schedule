@@ -85,7 +85,7 @@ window.SITE = {
       desc: '以《新商务汉语精读教程（上册）》为主线，围绕求职面试、商务沟通等真实情境展开精读、词汇与语言点学习，配合课堂模拟与写作任务。', links: [
         { title: '课程工作台', url: 'https://wangshiyun404.github.io/business-chinese-reading-a/', desc: '教材、课程安排、授课进度、随机抽问与画笔' },
         { title: '第3课《入职培训》课堂互动', url: 'https://wangshiyun404.github.io/business-chinese-reading-a/#lesson=3&section=lx1', desc: '新员工找部门、生词消消乐' },
-        { title: '期中错题讲评', url: './business-chinese-midterm-review/', desc: '第一大题试用原卷截图，点击可在空格处显示答案和线索' }
+        { title: '期中错题讲评', url: './business-chinese-midterm-review/', desc: '原卷19题逐题投影，点击在卷面查看答案和阅读证据' }
       ] },
     { title: '汉语读写（A）', en: 'Chinese Reading & Writing A', audience: '国际学生',
       desc: '以篇章阅读与应用写作为核心，训练学术与日常场景中的中文读写能力。', links: [{ title: '课程工作台', url: 'https://wangshiyun404.github.io/chinese-reading-writing-a/', desc: '课件动画、视频、授课进度、随机点名与画笔' }] },
