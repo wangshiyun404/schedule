@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAÇAK · 土库曼斯坦经典美食志 | Traditional Cuisine of Turkmenistan</title>
+  <meta
+    name="description"
+    content="探索土库曼斯坦10道经典传统美食：含中文、英文与土库曼语三语规范名称、可按份量缩放的完整食材清单、详细分步做法与烹饪计时器。"
+  />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Top Turkmen Göl Border Accent -->
+  <div class="carpet-top-ribbon" aria-hidden="true"></div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="SAÇAK 土库曼斯坦经典美食志">
+        <svg class="brand-gol" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+          <polygon points="20,2 30,7 38,20 30,33 20,38 10,33 2,20 10,7" fill="none" stroke="currentColor" stroke-width="2" />
+          <polygon points="20,8 27,12 32,20 27,28 20,32 13,28 8,20 13,12" fill="currentColor" opacity="0.14" />
+          <polygon points="20,12 25,20 20,28 15,20" fill="currentColor" />
+          <line x1="20" y1="2" x2="20" y2="38" stroke="currentColor" stroke-width="1" opacity="0.45" />
+          <line x1="2" y1="20" x2="38" y2="20" stroke="currentColor" stroke-width="1" opacity="0.45" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-tm">SAÇAK</span>
+          <span class="brand-zh">土库曼斯坦经典美食志</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#dishes">经典菜谱</a>
+        <a href="#directory">三语速查表</a>
+        <a href="#culture">饮食文化</a>
+        <a href="../../index.html#my-ai-works" class="nav-back-home">‹ AI 作品</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Editorial Hero Section -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>TÜRKMEN TAGAMLARY · SILK ROAD CULINARY ARCHIVE</span>
+        </div>
+        <h1 class="hero-title">
+          丝路风沙里的<br />
+          <span class="hero-title-accent">土库曼经典美食</span>
+        </h1>
+        <p class="hero-subtitle">
+          从阿哈尔捷金马驰骋的卡拉库姆沙漠，到炽热粘土馕坑与厚重铸铁大锅。这里收录 10 道最具代表性的土库曼斯坦传统佳肴——完整呈现<strong>中文、英文与土库曼语规范名称</strong>、可按份量自动换算的<strong>所需食材</strong>、详尽<strong>分步制作方法</strong>与<strong>烹饪时长</strong>。
+        </p>
+
+        <div class="hero-metrics" aria-label="档案亮点">
+          <div class="metric">
+            <span class="metric-value">10</span>
+            <span class="metric-label">道地道土库曼名菜</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric">
+            <span class="metric-value">中 · 英 · TM</span>
+            <span class="metric-label">三语拼写与读音参考</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric">
+            <span class="metric-value">步骤计时</span>
+            <span class="metric-label">内置食材缩放与厨用计时器</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#dishes" class="btn btn-primary">
+            <span>浏览全部美食</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#directory" class="btn btn-secondary">
+            <span>三语名称与时长速查表</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-visual">
+        <div class="hero-frame">
+          <img
+            src="assets/images/hero-feast.jpg"
+            alt="土库曼斯坦传统 Saçak 迎宾盛宴，包含手抓饭 Palow、馕坑烤饼 Tamdyr çörek、多格拉玛泡馍 Dograma、半月馅饼 Gutap 与沙漠绿茶"
+            class="hero-img"
+            loading="eager"
+          />
+          <div class="hero-caption-pill">
+            <span class="pill-tm">Saçak</span>
+            <span class="pill-sep">·</span>
+            <span>土库曼传统迎宾长宴</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Sticky Interactive Filter & Search Controls -->
+  <section class="controls-bar" id="dishes" aria-label="筛选与搜索土库曼美食">
+    <div class="container controls-inner">
+      <div class="filter-group" role="tablist" aria-label="菜品分类">
+        <button class="filter-chip is-active" data-category="all" role="tab" aria-selected="true">
+          全部菜品 <span class="chip-count" id="count-all">10</span>
+        </button>
+        <button class="filter-chip" data-category="feast" role="tab" aria-selected="false">
+          盛宴主菜 <span class="chip-count" id="count-feast">2</span>
+        </button>
+        <button class="filter-chip" data-category="pastry" role="tab" aria-selected="false">
+          面食烘焙 <span class="chip-count" id="count-pastry">4</span>
+        </button>
+        <button class="filter-chip" data-category="soup" role="tab" aria-selected="false">
+          暖心汤品 <span class="chip-count" id="count-soup">2</span>
+        </button>
+        <button class="filter-chip" data-category="tea-drink" role="tab" aria-selected="false">
+          茶点与饮品 <span class="chip-count" id="count-tea-drink">2</span>
+        </button>
+      </div>
+
+      <div class="controls-right">
+        <label class="time-select-wrap">
+          <span class="sr-only">按制作时长筛选</span>
+          <select id="timeFilter" class="time-select" aria-label="按制作时长筛选">
+            <option value="all">全部时长</option>
+            <option value="quick">≤ 60 分钟（快手）</option>
+            <option value="medium">60–120 分钟（经典）</option>
+            <option value="slow">&gt; 2 小时（慢炖 / 发酵）</option>
+          </select>
+        </label>
+
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="搜中/英/土库曼菜名或食材…"
+            aria-label="搜索菜名或食材"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Dish Showcase Grid -->
+  <main class="dishes-section">
+    <div class="container">
+      <div class="section-header-inline">
+        <div>
+          <h2 class="section-title">经典美食图鉴</h2>
+          <p class="section-desc">点击任意菜品卡片，打开完整三语食谱、按人数动态缩放食材并启用分步计时器。</p>
+        </div>
+        <div class="result-meta" id="resultMeta" aria-live="polite">显示 10 / 10 道经典美食</div>
+      </div>
+
+      <div class="dish-grid" id="dishGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p class="empty-title">未找到匹配的土库曼美食</p>
+        <p class="empty-desc">可以尝试清空搜索词，或输入「羊肉」「Palow」「Islekli」「酸奶」等关键词。</p>
+        <button class="btn btn-secondary" id="resetFiltersBtn" type="button">重置所有筛选条件</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Ornamental Divider -->
+  <div class="container">
+    <div class="gol-divider" aria-hidden="true">
+      <span class="divider-line"></span>
+      <svg width="26" height="26" viewBox="0 0 40 40">
+        <polygon points="20,3 30,9 37,20 30,31 20,37 10,31 3,20 10,9" fill="none" stroke="currentColor" stroke-width="1.8" />
+        <polygon points="20,12 26,20 20,28 14,20" fill="currentColor" />
+      </svg>
+      <span class="divider-line"></span>
+    </div>
+  </div>
+
+  <!-- Trilingual Quick-Reference Directory Table -->
+  <section class="directory-section" id="directory">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">TRILINGUAL INDEX &amp; TIMING MATRIX</span>
+        <h2 class="section-title">土库曼经典美食 · 三语名称与耗时速查表</h2>
+        <p class="section-desc">
+          一览 10 道经典美食的中文名、土库曼语规范拼写、英文名、核心食材与备料/烹饪时长；点击任意一行即可查看详细做法。
+        </p>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="trilingual-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>中文名称</th>
+                <th>土库曼语原名 (Türkmençe)</th>
+                <th>英文名称 (English)</th>
+                <th>分类</th>
+                <th>核心食材</th>
+                <th>备料 / 烹饪总时长</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="directoryBody">
+              <!-- Rendered dynamically by app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Turkmen Culinary Culture Pillars -->
+  <section class="culture-section" id="culture">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">CULINARY HERITAGE OF KARAKUM</span>
+        <h2 class="section-title">读懂土库曼餐桌的四重密码</h2>
+        <p class="section-desc">
+          土库曼烹饪崇尚「少香料、重本味」：游牧传统锻造出对肥美羊肉、优质小麦、天然乳品与火候器皿的极致讲究。
+        </p>
+      </div>
+
+      <div class="pillars-grid" id="pillarsGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-tm">SAÇAK</span>
+        <span class="footer-sep">·</span>
+        <span>土库曼斯坦经典美食志 · Turkmen Culinary Archive</span>
+      </div>
+      <a href="../../index.html#my-ai-works" class="footer-back-link">‹ 返回个人主页 · 我的 AI 作品</a>
+      <p class="footer-note">
+        土库曼语名称采用现行官方土库曼拉丁字母规范拼写（含 ä, ç, ň, ö, ş, ü, ý, ž 字符）。Somsa、Pişme 与 Çal 实景摄影源自 Wikimedia Commons（CC BY / CC BY-SA 许可）。祝你在家中烹出温暖醇厚的丝路之味。
+      </p>
+    </div>
+  </footer>
+
+  <!-- Recipe Detail Modal / Sheet -->
+  <div class="modal-backdrop" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitleZh" hidden>
+    <div class="modal-panel" id="modalPanel">
+      <div class="modal-topbar">
+        <div class="modal-nav-arrows">
+          <button type="button" class="icon-btn" id="prevDishBtn" aria-label="上一道菜" title="上一道菜 (←)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <span class="modal-index-label" id="modalIndexLabel">01 / 10</span>
+          <button type="button" class="icon-btn" id="nextDishBtn" aria-label="下一道菜" title="下一道菜 (→)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-top-actions">
+          <button type="button" class="btn-ghost" id="printRecipeBtn" title="打印当前食谱">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>打印食谱</span>
+          </button>
+          <button type="button" class="icon-btn close-btn" id="closeModalBtn" aria-label="关闭食谱窗口" title="关闭 (Esc)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <!-- Populated dynamically when a dish is opened -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Kitchen Step Countdown Timer -->
+  <aside class="floating-timer" id="floatingTimer" aria-live="polite" hidden>
+    <div class="timer-header">
+      <div class="timer-meta">
+        <span class="timer-pulse" id="timerPulse"></span>
+        <span class="timer-dish" id="timerDishName">烹饪计时</span>
+      </div>
+      <button type="button" class="timer-close" id="timerCloseBtn" aria-label="关闭计时器">×</button>
+    </div>
+    <div class="timer-step-label" id="timerStepLabel">步骤名称</div>
+    <div class="timer-display" id="timerDisplay">00:00</div>
+    <div class="timer-controls">
+      <button type="button" class="timer-btn timer-btn-primary" id="timerToggleBtn">暂停</button>
+      <button type="button" class="timer-btn" id="timerResetBtn">重置</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/dishes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
