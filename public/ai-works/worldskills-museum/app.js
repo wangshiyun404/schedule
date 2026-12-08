@@ -24,19 +24,84 @@
   function read(items, item){scene?.stop();reader.open(items,Math.max(0,items.indexOf(item)));}
   let scene = null, currentRoom = rooms[0], page='home', noteTimer, heroIdx=-1, archiveToken=null, lastPos;
   const focusStage = () => $('sceneHost').querySelector('.wsm-scene')?.focus({preventScroll:true});
-  const heroSlides = [['9328','整车剖面 · 运输与物流'],['9388','古建模型展柜 · 结构与建筑技术'],['9376','环幕体验 · 未来技能']];
-  function showHero(n){heroIdx=n;const [id,title]=heroSlides[n];const item=byId.get(id);$('heroImage').style.backgroundImage='url("'+item.src+'")';$('heroImage').setAttribute('aria-label',title);$('heroCaption').textContent=title;
-    [...$('slides').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+  const heroSlides = ['transport', 'construction', 'bionics']
+    .map(key => roomByKey.get(key)).filter(Boolean)
+    .map(room => ({item: byId.get(String(room.cover)) || room.items[0], room})).filter(slide => slide.item);
+  function showHero(index) {
+    const slide = heroSlides[index];
+    if (!slide) return;
+    heroIdx = index;
+    $('heroImage').style.backgroundImage = 'url("' + slide.item.src + '")';
+    $('heroImage').setAttribute('aria-label', slide.item.title);
+    $('heroCaption').textContent = slide.item.title;
+    [...$('slides').children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
   }
-  heroSlides.forEach((a,i)=>{const b=make('button','slide-dot');b.setAttribute('aria-label','显示封面照片：'+a[1]);b.title=a[1];b.onclick=()=>showHero(i);$('slides').append(b);});
-  $('roomCount').textContent=rooms.length;$('photoCount').textContent=photos;
-  rooms.forEach((r,i)=>{
-    const a=make('a','room-card');a.href='#room/'+r.key;a.setAttribute('aria-label','进入'+r.title+'三维展厅');
-    const pic=make('div','room-image');pic.append(photoImg(byId.get(r.cover),''),make('span','room-tag','HALL '+pad(i+1)));
-    const row=make('div','room-card-title');row.append(make('h3','',r.title),make('span','room-size',r.items.filter(isOriginal).length+' 张实拍'));
-    a.append(pic,row,make('span','room-en',r.en));$('roomGrid').append(a);
-    const b=make('button');b.dataset.room=r.key;b.append(photoImg(byId.get(r.cover),''),make('strong','',r.title),make('small','',pad(i+1)));b.onclick=()=>{closeDirectory();if(currentRoom.key===r.key && page==='space')focusStage();else location.hash='room/'+r.key;};$('roomLinks').append(b);
+  heroSlides.forEach(({item}, index) => {
+    const button = make('button','slide-dot');
+    button.setAttribute('aria-label','显示封面照片：'+item.title);
+    button.title = item.title;
+    button.onclick = () => showHero(index);
+    $('slides').append(button);
   });
+  $('roomCount').textContent = rooms.length;
+  $('photoCount').textContent = photos;
+
+  const chapters = [
+    {key:'arrival', title:'入馆与赛事历史', rooms:['museum','history','competition']},
+    {key:'skills', title:'走进技能赛项', rooms:['transport','manufacturing','mechatronics','construction','creative','services','digital']},
+    {key:'learning', title:'技术变迁与技能学习', rooms:['sustainable','future','bionics','education']},
+    {key:'riverside', title:'参访纪念与滨江', rooms:['souvenirs','riverside']}
+  ];
+  const chapterByRoom = new Map(chapters.flatMap(chapter => chapter.rooms.map(key => [key,chapter])));
+  const remaining = rooms.filter(room => !chapterByRoom.has(room.key));
+  if (remaining.length) {
+    const additional = {key:'more', title:'更多展区', rooms:remaining.map(room => room.key)};
+    chapters.push(additional);
+    remaining.forEach(room => chapterByRoom.set(room.key,additional));
+  }
+  for (const chapter of chapters) {
+    const members = chapter.rooms.map(key => roomByKey.get(key)).filter(Boolean);
+    if (!members.length) continue;
+    const nav = make('a', 'directory-jump', chapter.title);
+    nav.href = '#rooms/'+chapter.key;
+    nav.addEventListener('click', event => {
+      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && location.hash === nav.hash) {
+        event.preventDefault();
+        route();
+      }
+    });
+    $('directoryNav').append(nav);
+    const section = make('section','directory-group');
+    section.id = 'chapter-'+chapter.key;
+    const heading = make('h3','directory-title',chapter.title);
+    heading.tabIndex = -1;
+    const grid = make('div','room-grid');
+    grid.dataset.size = members.length;
+    for (const room of members) {
+      const index = rooms.indexOf(room);
+      const cover = byId.get(String(room.cover)) || room.items[0];
+      const link = make('a','room-card');
+      link.href = '#room/'+room.key;
+      link.setAttribute('aria-label','进入'+room.title+'三维展厅');
+      const picture = make('div','room-image');
+      picture.append(photoImg(cover,''),make('span','room-tag','展厅 '+pad(index+1)));
+      const title = make('div','room-card-title');
+      title.append(make('h4','',room.title),make('span','room-size',room.items.filter(isOriginal).length+' 张实拍'));
+      link.append(picture,title);
+      grid.append(link);
+      const button = make('button');
+      button.dataset.room = room.key;
+      button.append(photoImg(cover,''),make('strong','',room.title),make('small','',pad(index+1)));
+      button.onclick = () => {
+        closeDirectory();
+        if (currentRoom.key === room.key && page === 'space') focusStage();
+        else location.hash = 'room/'+room.key;
+      };
+      $('roomLinks').append(button);
+    }
+    section.append(heading,grid);
+    $('roomGrid').append(section);
+  }
   const parsedCloseups=closeups.map(id=>byId.get(String(id))).filter(Boolean);
   parsedCloseups.forEach(p=>{const b=make('button','read-row');b.append(make('span','',p.title),make('small','','展牌原文 ⊕'));b.onclick=()=>read(parsedCloseups,p);$('readList').append(b);});
   const zoneMap = new Map(zones.map(zone => [zone.key, zone]));
@@ -152,7 +217,12 @@
         jumpBar.append(jump);
       }
     }
-    $('photoGrid').replaceChildren(...(jumpBar.childElementCount ? [jumpBar,fragment] : [fragment]));
+    $('photoGrid').replaceChildren(fragment);
+    if (jumpBar.childElementCount) {
+      const jumps = make('details','archive-contents');
+      jumps.append(make('summary','',archiveMode==='area' ? '跳到参观区域' : '跳到技能主题'),jumpBar);
+      $('photoGrid').prepend(jumps);
+    }
     $('archiveHint').textContent=modeHints[archiveMode];
     $('resultCount').textContent=summarize(viewingList);
     $('empty').hidden=list.length>0;
@@ -266,8 +336,7 @@
   $('roomDialog').addEventListener('close',()=>{$('roomsMenu').setAttribute('aria-expanded','false');});
   $('closeRoomDialog').onclick=closeDirectory;$('roomDialog').addEventListener('click',e=>{if(e.target===$('roomDialog')){const box=$('roomDialog').getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)closeDirectory();}});
   $('roomPhotos').onclick=()=>location.hash='archive/'+currentRoom.key;
-  $('nextRoom').onclick=()=>location.hash='room/'+rooms[(rooms.indexOf(currentRoom)+1)%rooms.length].key;
-  $('homePos').onclick=()=>{scene?.home();focusStage();};
+  $('homePos').onclick=()=>{scene?.home();markExhibit('');focusStage();};
   function setFullLabel(){const full=Boolean(document.fullscreenElement)||$('stageWrap').classList.contains('css-full');const text=full?'退出全屏':'全屏漫游';$('expand').setAttribute('aria-label',text);$('expand').title=text;scene?.resize();}
   $('expand').onclick=async()=>{const wrap=$('stageWrap');if(document.fullscreenElement)await document.exitFullscreen();else if(wrap.classList.contains('css-full'))wrap.classList.remove('css-full');else{try{if(!wrap.requestFullscreen)throw Error();await wrap.requestFullscreen();}catch{wrap.classList.add('css-full');}}setFullLabel();focusStage();};
   document.addEventListener('fullscreenchange',setFullLabel);
@@ -295,15 +364,57 @@
     ctx.fillStyle='#48564b';for(const p of m.positions){ctx.beginPath();ctx.arc(X(p.cx),Y(p.cz),3.5,0,2*Math.PI);ctx.fill();}
     ctx.save();ctx.translate(X(lastPos.x),Y(lastPos.z));ctx.rotate(lastPos.yaw);ctx.fillStyle='#e35426';ctx.beginPath();ctx.moveTo(0,-11);ctx.lineTo(6,6);ctx.lineTo(0,3);ctx.lineTo(-6,6);ctx.closePath();ctx.fill();ctx.restore();
   }
-  const locate = make('select');locate.setAttribute('aria-label','定位到本厅展品');const locateWrap=make('label','select-wrap locate');locateWrap.append(locate);$('nearby').append(locateWrap);
-  locate.onchange=()=>{if(locate.value){scene?.goTo(locate.value);focusStage();}};
+  const locate = make('select');
+  locate.setAttribute('aria-labelledby','guideTitle');
+  const locateWrap = make('label','select-wrap locate');
+  locateWrap.append(locate);
+  $('nearby').append(locateWrap);
+  function markExhibit(id) {
+    locate.value = id;
+    const wallItems = window.getMuseumWallItems(currentRoom);
+    const selected = id ? wallItems.findIndex(item => String(item.id) === id) : -1;
+    for (const frame of $('sceneHost').querySelectorAll('.wsm-work')) {
+      frame.classList.toggle('is-located',Number(frame.dataset.exhibit) === selected);
+    }
+    for (const button of $('guideList').children) button.setAttribute('aria-pressed',String(button.dataset.photo === id));
+  }
+  function locateExhibit(id) {
+    if (id) scene?.goTo(id);
+    else scene?.home();
+    markExhibit(id);
+    focusStage();
+  }
+  locate.onchange = () => locateExhibit(locate.value);
   function showSpace(r){
+    const wallItems = window.getMuseumWallItems(r);
     currentRoom=r;
-    if(!scene)scene=window.createMuseumScene({host:$('sceneHost'),onSelect:item=>read(currentRoom.items,item),onMove:p=>{lastPos=p;drawPlan();},onError:()=>{$('sceneNote').textContent='可从“本厅照片”继续参观';}});
-    const i=rooms.indexOf(r);
-    $('spaceTitle').textContent=r.title;$('spaceNumber').textContent='HALL\n'+pad(i+1)+' / '+pad(rooms.length);
-    $('roomDescription').textContent=r.description;$('nextRoom').textContent='下一厅 · '+rooms[(i+1)%rooms.length].title;
-    locate.replaceChildren(new Option('定位到展品…',''),...r.items.map(p=>new Option(p.title,p.id)));
+    if(!scene)scene=window.createMuseumScene({host:$('sceneHost'),onSelect:item=>{markExhibit(String(item.id));read(window.getMuseumWallItems(currentRoom),item);},onMove:p=>{lastPos=p;drawPlan();},onError:()=>{$('sceneNote').textContent='可从“本厅照片”继续参观';}});
+    const i = rooms.indexOf(r);
+    const chapter = chapterByRoom.get(r.key);
+    $('spaceTitle').textContent = r.title;
+    $('spaceNumber').textContent = pad(i+1)+' / '+pad(rooms.length);
+    $('roomChapter').href = '#rooms/'+chapter.key;
+    $('roomChapter').textContent = chapter.title;
+    $('roomDescription').textContent = r.description;
+    $('roomTimeline').hidden = !['history','competition'].includes(r.key);
+    const previous = rooms[i-1], next = rooms[i+1];
+    $('prevRoom').href = previous ? '#room/'+previous.key : '#rooms';
+    $('prevRoom').textContent = previous ? '← 上一厅' : '← 展区目录';
+    $('prevRoom').title = previous ? previous.title : '展区目录';
+    $('nextRoom').href = next ? '#room/'+next.key : '#rooms';
+    $('nextRoom').textContent = next ? '下一厅 · '+next.title+' →' : '回到展区目录 →';
+    locate.replaceChildren(new Option('本厅入口 · 选择展品…',''),...wallItems.map((p,index)=>new Option(pad(index+1)+' · '+p.title,p.id)));
+    const guide = wallItems.map((p,index) => {
+      const button = make('button','guide-item');
+      button.dataset.photo = String(p.id);
+      button.setAttribute('aria-pressed','false');
+      button.setAttribute('aria-label','在展厅中定位到'+p.title);
+      button.append(make('span','guide-order',pad(index+1)),photoImg(p,''),make('span','guide-item-title',p.title));
+      button.onclick = () => locateExhibit(button.dataset.photo);
+      return button;
+    });
+    $('guideList').replaceChildren(...guide);
+    $('guideList').scrollTop = 0;
     document.querySelectorAll('#roomLinks button').forEach(b=>b.classList.toggle('active',b.dataset.room===r.key));
     mapPanel.hidden=true;mapToggle.setAttribute('aria-expanded','false');$('sceneNote').classList.remove('fade');$('sceneNote').textContent='拖动画面环顾，点照片看大图';scene.showRoom(r);clearTimeout(noteTimer);noteTimer=setTimeout(()=>$('sceneNote').classList.add('fade'),5600);
     requestAnimationFrame(()=>{scene.resize();focusStage();});
@@ -313,7 +424,6 @@
     page=type==='room'?'space':type==='archive'?'archive':type==='timeline'?'timeline':'home';
     if(document.querySelector('.wsm-reader[open]'))reader.close();closeDirectory();scene?.stop();
     for(const k of ['home','space','archive','timeline'])$(k).hidden=k!==page;
-    $('footer').hidden=page==='space';
     document.querySelectorAll('[data-page]').forEach(a=>{if(a.dataset.page===page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     if(page==='space'){showSpace(roomByKey.get(slug)||rooms[0]);}
     if(page==='archive'){
@@ -327,7 +437,15 @@
     if(page==='timeline')renderTimeline();
     if(page==='home'&&heroIdx===-1)showHero(0);
     document.title=(page==='space'?currentRoom.title+' · ':page==='archive'?'照片索引 · ':page==='timeline'?'世界技能大赛大事年表 · ':'')+'技能现场 · 世界技能博物馆摄影展';
-    if(type==='rooms')requestAnimationFrame(()=>$('rooms').scrollIntoView({behavior:'instant'}));else window.scrollTo({top:0,behavior:'instant'});
+    if (type === 'rooms') {
+      const chapter = $('chapter-'+slug);
+      requestAnimationFrame(() => {
+        const target = chapter || $('rooms');
+        const focus = chapter?.querySelector('.directory-title') || target;
+        focus.focus({preventScroll:true});
+        target.scrollIntoView({behavior:'instant'});
+      });
+    } else window.scrollTo({top:0,behavior:'instant'});
   }
   window.addEventListener('hashchange',route);route();
 })();

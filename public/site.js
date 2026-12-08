@@ -50,7 +50,20 @@
     const projs = $('home-projects'); if (projs) projs.innerHTML = (S.projects || []).filter(p => p.status !== '已完成').slice(0, 3).map(projTile).join('');
     const entry = (x) => `<a class="tile link entry" href="${esc(x.url)}" target="_blank" rel="noopener"><h3>${esc(x.title)}</h3><p>${esc(x.desc)}</p><span class="arrow">打开 →</span></a>`;
     const ce = $('entry-courses'); if (ce) ce.innerHTML = (S.courseEntries || []).map(g => `<h3 class="entry-group">${esc(g.group)}</h3><div class="grid grid-3">${g.items.map(entry).join('')}</div>`).join('');
-    const we = $('entry-works'); if (we) we.innerHTML = (S.aiWorks || []).map(entry).join('');
+    const we = $('entry-works');
+    if (we) {
+      we.innerHTML = (S.aiWorks || []).map(entry).join('');
+      // Exhibitions can maintain their card descriptions alongside their own files.
+      fetch('./ai-works/exhibitions.json', {cache:'no-cache'})
+        .then(response => response.ok ? response.json() : {})
+        .then(descriptions => {
+          for (const card of we.querySelectorAll('a.entry')) {
+            const description = descriptions[card.getAttribute('href')];
+            if (typeof description === 'string') card.querySelector('p').textContent = description;
+          }
+        })
+        .catch(() => {}); // The regular work entries are already visible offline.
+    }
     await loadSchedule();
     renderToday();
     const hc = $('home-courses'); if (hc) hc.innerHTML = currentCourses().slice(0, 4).map(c => `<a class="tile link" href="teaching.html"><h3>${esc(c.title)}</h3><p>${c.ss.map(x => `${WEEKDAYS[x.wd]} ${x.t}`).join(' · ') || '本学期'}</p></a>`).join('') || '<div class="tile"><p>课程信息同步中…</p></div>';

@@ -4,8 +4,8 @@
 <meta name="theme-color" content="#f6f5ef"><title>技能现场 · 世界技能博物馆摄影展</title>
 <meta name="description" content="从现场照片走进上海世界技能博物馆。按技能领域漫游三维展厅，放大阅读现场展牌。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f26437'/%3E%3Cpath d='m7 11 9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10' fill='none' stroke='%23191612' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./viewer.css">
-<script defer src="./collection.js"></script><script defer src="./scene.js"></script><script defer src="./viewer.js"></script><script defer src="./app.js"></script>
+<link rel="stylesheet" href="./style.css?v=b6f99cba81"><link rel="stylesheet" href="./viewer.css?v=99a4982b3a">
+<script defer src="./collection.js?v=ea505e5134"></script><script defer src="./scene.js?v=6dbba859e0"></script><script defer src="./viewer.js?v=170cbe5ff0"></script><script defer src="./app.js?v=b9282c5d4c"></script>
 </head><body>
 <header class="mast"><div class="rail mast-inner">
 <a href="#overview" class="brand" aria-label="技能现场，展览首页"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><b>技能现场</b><span class="brand-en">SKILLS<br>IN FOCUS</span></a>
@@ -17,18 +17,34 @@
 <div class="rail hero-content"><div class="hero-inner"><div class="overline hero-label"><i></i> 实地摄影展 <span>/</span> FIELD EXHIBITION</div>
 <h1 id="herotitle">世界技能博物馆</h1><p class="hero-en">WorldSkills Museum<span>.</span></p>
 <p class="hero-copy">从一块技能展牌，到一辆剖开的汽车。<br>沿着上海的实地探访镜头，走进技能的工作现场。</p>
-<div class="hero-actions"><a class="btn orange" href="#room"><span data-icon="cube"></span>进入 3D 展厅</a><a href="#timeline" class="underlink">世界技能大赛大事年表</a></div></div>
+<div class="hero-actions"><a class="btn orange" href="#room"><span data-icon="cube"></span>进入 3D 展厅</a><a href="#rooms" class="underlink">按展区选看 ↓</a></div></div>
 <div class="hero-bottom"><span class="hero-date"><i></i> SHANGHAI <span>/</span> 2026.12.04</span><div class="hero-nav"><span id="heroCaption"></span><div id="slides" aria-label="切换封面照片"></div></div></div></div></section>
 <section class="rooms-section rail" id="rooms" tabindex="-1"><div class="section-header"><div><div class="overline ink-label"><i></i> GALLERY DIRECTORY</div><h2>展区目录</h2></div><p class="collection-stat"><strong id="roomCount"></strong> 个展区 <span>/</span> <strong id="photoCount"></strong> 张实拍照片</p></div>
-<div class="room-grid" id="roomGrid"></div></section>
-<section class="reading"><div class="rail reading-inner"><div class="reading-head"><div class="overline"><i></i> FIELD NOTES</div><h2>读一面技能展墙</h2><p>同一面翻牌墙，记录了三种工作。点开一块展牌，放大读它的原文。</p></div><div id="readList"></div></div></section>
+<div class="directory-layout">
+<nav id="directoryNav" class="directory-nav" aria-label="跳到主题展区"></nav>
+<div id="roomGrid" class="directory-groups"></div>
+</div></section>
+<section class="reading"><div class="rail reading-inner"><div class="reading-head"><div class="overline"><i></i> FIELD NOTES</div><h2>读一面技能展墙</h2><p>选择一块展牌，可放大阅读原文，也可切回整面展墙，查看它在现场的位置。</p></div><div id="readList"></div></div></section>
 </main>
 <main id="space" hidden><div class="space-shell">
-<div class="scene-top"><div class="scene-heading"><span class="scene-kicker" id="spaceNumber"></span><h1 id="spaceTitle"></h1></div><div class="space-actions"><a class="light-btn space-timeline" href="#timeline">赛事年表</a><button id="roomPhotos" class="light-btn"><span data-icon="photos"></span><span>本厅照片</span></button><button id="roomsMenu" class="dark-btn" aria-expanded="false"><span data-icon="grid"></span><span>切换展区</span></button></div></div>
+<div class="scene-top">
+<div class="scene-heading"><span class="scene-kicker" id="spaceNumber"></span><div><a class="room-chapter" href="#rooms" id="roomChapter"></a><h1 id="spaceTitle"></h1></div></div>
+<div class="space-actions"><button id="roomPhotos" class="light-btn"><span data-icon="photos"></span><span>本厅照片</span></button><button id="roomsMenu" class="dark-btn" aria-expanded="false" aria-controls="roomDialog"><span data-icon="grid"></span><span>切换展区</span></button></div>
+</div>
+<div class="room-layout">
 <div class="stage-wrap" id="stageWrap"><div id="sceneHost" tabindex="-1"></div><div class="scene-note" id="sceneNote">拖动画面环顾，点照片看大图</div><div class="compass-tools"><button class="tool" id="homePos" aria-label="回到本厅入口" title="回到本厅入口"><span data-icon="home"></span></button><button class="tool" id="expand" aria-label="全屏漫游" title="全屏漫游"><span data-icon="expand"></span></button></div>
 <div class="pad" aria-label="移动及转向"><button data-step="left" aria-label="向左转">↶</button><button data-step="up" aria-label="向前走">▲</button><button data-step="right" aria-label="向右转">↷</button><button data-step="sideleft" aria-label="向左平移">◀</button><button data-step="down" aria-label="向后退">▼</button><button data-step="sideright" aria-label="向右平移">▶</button></div>
-</div><div class="space-foot"><span class="key-guide"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 <span>·</span> 拖动环顾</span><button class="next-room" id="nextRoom"></button></div>
-<div class="gallery-aside"><p id="roomDescription"></p><div id="nearby"></div></div>
+</div>
+<aside class="room-guide" aria-label="本厅导览">
+  <h2>本厅导览</h2><p id="roomDescription"></p>
+  <a id="roomTimeline" class="guide-timeline" href="#timeline" hidden>查看世界技能大赛年表 ↗</a>
+  <div class="guide-picker"><h3 id="guideTitle">定位到展品</h3><div id="nearby"></div><div id="guideList" class="guide-list" role="group" aria-labelledby="guideTitle"></div></div>
+</aside>
+</div>
+<div class="space-foot">
+  <span class="key-guide"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动 <span>·</span> 拖动环顾</span>
+  <nav class="room-paging" aria-label="依次参观"><a id="prevRoom"></a><a id="nextRoom" class="next-room"></a></nav>
+</div>
 </div></main>
 <main id="archive" class="archive rail" hidden><div class="section-header"><div><div class="overline ink-label"><i></i> PHOTO INDEX</div><h1>照片索引</h1></div></div>
 <div class="archive-modes" aria-label="照片排列方式" id="archiveModes"><button type="button" data-mode="time">按拍摄时间</button><button type="button" data-mode="area">按参观区域</button><button type="button" data-mode="theme">按技能主题</button></div>
@@ -47,7 +63,7 @@
 <nav class="period-nav" id="decades" aria-label="跳到指定年代"></nav>
 <div id="timelineRows"></div><div id="timelineFoot"></div>
 </main>
-<footer id="footer"><div class="rail"><span>技能现场 <span class="fdiv">/</span> 上海实地摄影展</span><span><a href="../../index.html#my-ai-works">返回我的 AI 作品</a></span></div></footer>
+<footer id="footer"><div class="rail"><span>技能现场 <span class="fdiv">/</span> 上海实地摄影展</span><a class="portfolio-link" href="../../index.html#my-ai-works">返回我的 AI 作品 <span aria-hidden="true">↗</span></a></div></footer>
 <dialog class="room-modal" id="roomDialog"><div class="drawer-top"><div><div class="overline ink-label"><i></i> GALLERY DIRECTORY</div><h2>切换展区</h2></div><button class="close plain" id="closeRoomDialog" aria-label="关闭展区目录"><span data-icon="close"></span></button></div><div class="drawer-list" id="roomLinks"></div></dialog>
 <noscript>请启用浏览器的 JavaScript，以进入 3D 展厅或查看照片索引。</noscript>
 </body></html>

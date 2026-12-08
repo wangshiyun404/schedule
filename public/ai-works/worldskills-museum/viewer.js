@@ -15,7 +15,7 @@
     dialog.setAttribute('aria-modal', 'true');
     dialog.innerHTML = `<div class="wsm-reader-bar"><div class="wsm-reader-room">${icon('photo')}<span></span></div><div class="wsm-reader-actions">
       ${button('minus','缩小照片')}<button type="button" class="wsm-reader-scale" data-wsm-reader="fit" title="恢复适合窗口大小" aria-label="恢复适合窗口大小">100%</button>${button('plus','放大照片')}<i class="wsm-reader-sep" aria-hidden="true"></i>${button('close','关闭照片')}</div></div>
-      <div class="wsm-reader-main"><div class="wsm-reader-stage" tabindex="0" aria-label="照片，可用加号放大后拖动查看"><div class="wsm-reader-track"><img class="wsm-reader-picture" draggable="false" alt=""></div></div><div class="wsm-reader-status" aria-live="polite"></div></div>
+      <div class="wsm-reader-main"><div class="wsm-reader-stage" tabindex="0" aria-label="照片。左右滑动或按方向键翻页，双指或加减键缩放。"><div class="wsm-reader-track"><img class="wsm-reader-picture" draggable="false" alt=""></div></div><div class="wsm-reader-status" aria-live="polite"></div></div>
       <div class="wsm-reader-caption"><div class="wsm-reader-fileline"><span class="wsm-reader-source"></span><span class="wsm-reader-place"></span><button type="button" class="wsm-reader-context" data-wsm-reader="series" hidden>同组连看</button><button type="button" class="wsm-reader-context" data-wsm-reader="context" hidden>看整面展墙</button></div><h2 class="wsm-reader-title" id="${titleId}"></h2><p class="wsm-reader-detail"></p><div class="wsm-reader-pager">${button('prev','上一张照片')}<span class="wsm-reader-counter" aria-live="polite" aria-atomic="true"></span>${button('next','下一张照片')}</div></div>`;
     document.body.append(dialog);
     const find = selector => dialog.querySelector(selector);
@@ -80,11 +80,14 @@
       find('.wsm-reader-source').textContent=item.source || srcName(item);
       find('.wsm-reader-place').textContent = [item.shotAt?.slice(11,19),item.zoneTitle].filter(Boolean).join(' · ');
       const series = getSeries?.(item) || [];
-      control('series').hidden = !previousList && (series.length<2 || series===items);
+      const sameOrder = series.length===items.length && series.every((p,i)=>p.id===items[i].id);
+      control('series').hidden = !previousList && (series.length<2 || sameOrder);
       control('series').textContent = previousList ? '返回原浏览顺序' : '同组连看 · '+series.length+' 张';
       find('.wsm-reader-counter').textContent=`${String(current+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`;
       control('context').hidden=!item.contextSrc;
-      control('context').textContent=context ? '回到展牌细节' : '看整面展墙';
+      control('context').textContent = item.rectified
+        ? (context ? '看校正展墙' : '看现场原图')
+        : (context ? '回到展牌细节' : '看整面展墙');
       control('context').setAttribute('aria-pressed', String(context));
       control('prev').disabled=current===0; control('next').disabled=current===items.length-1;
       control('fit').textContent='100%';control('plus').disabled=true;control('minus').disabled=true;
@@ -158,18 +161,18 @@
       else if(/^[wasdqef]$/i.test(e.key)||['ArrowUp','ArrowDown'].includes(e.key)){e.stopImmediatePropagation();}
     }
     window.addEventListener('keydown',keyboard,true);window.addEventListener('keyup',keyboard,true);
-    function setGesture(){
+    function setGesture(allowSwipe=false){
       const list=[...pointers.values()];
       if(list.length>=2){
         const [a,b]=list,mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
         gesture={kind:'pinch',dist:Math.hypot(a.x-b.x,a.y-b.y)||1,zoom,anchor:imagePoint(mid)};
-      }else if(list.length===1){gesture={kind:'pan',start:list[0],left:stage.scrollLeft,top:stage.scrollTop};}
+      }else if(list.length===1){gesture={kind:'pan',start:list[0],left:stage.scrollLeft,top:stage.scrollTop,swipe:allowSwipe && zoom<=1.001};}
       else gesture=null;
       stage.classList.toggle('wsm-grabbing',Boolean(gesture)&&zoom>1.01);
     }
     stage.addEventListener('pointerdown',e=>{
       if(!dimensions||e.button!==0)return;
-      pointers.set(e.pointerId,position(e.clientX,e.clientY));stage.setPointerCapture(e.pointerId);setGesture();
+      pointers.set(e.pointerId,position(e.clientX,e.clientY));stage.setPointerCapture(e.pointerId);setGesture(e.pointerType==='touch');
     });
     stage.addEventListener('pointermove',e=>{
       if(!pointers.has(e.pointerId)||!gesture)return;
@@ -180,7 +183,14 @@
         changeZoom(gesture.zoom*Math.hypot(a.x-b.x,a.y-b.y)/gesture.dist,mid,gesture.anchor);
       }
     });
-    function endPointer(e){if(pointers.delete(e.pointerId))setGesture();}
+    function endPointer(e){
+      if(!pointers.delete(e.pointerId))return;
+      if(e.type==='pointerup' && gesture?.swipe){
+        const end=position(e.clientX,e.clientY),dx=end.x-gesture.start.x,dy=end.y-gesture.start.y;
+        if(Math.abs(dx)>Math.max(44,stage.clientWidth*.09) && Math.abs(dx)>1.6*Math.abs(dy))step(dx<0?1:-1);
+      }
+      setGesture();
+    }
     stage.addEventListener('pointerup',endPointer);stage.addEventListener('pointercancel',endPointer);stage.addEventListener('lostpointercapture',endPointer);
     stage.addEventListener('dblclick',e=>changeZoom(zoom>1.01?1:2.5,position(e.clientX,e.clientY)));
     stage.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();changeZoom(zoom*Math.exp(-e.deltaY*.01),position(e.clientX,e.clientY));}},{passive:false});
