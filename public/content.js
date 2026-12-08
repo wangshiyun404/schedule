@@ -106,6 +106,7 @@ window.SITE = {
 
 // 首页入口：我的 AI 作品（说明取自各仓库描述或页面标题）
 window.SITE.aiWorks = [
+  { title: '世界技能博物馆 · 3D 摄影展厅', url: './ai-works/worldskills-museum/', desc: '走进上海世界技能博物馆的 16 个三维主题展厅，浏览 170 张现场照片，沿世界技能大赛年表放大阅读展签。' },
   { title: 'SAÇAK · 土库曼斯坦经典美食志', url: './ai-works/turkmen-cuisine/', desc: '收录 10 道经典土库曼美食的中、英、土库曼三语名称与读音，含可按人数换算的食材清单、分步做法与内置厨房计时器。' },
   { title: '越南全景旅行地图', url: 'https://sites.google.com/view/vietnamtravelatlas/full-page-embed', desc: '通过地图探索越南，查看旅行路线、景点、饮食与文化。' },
   { title: '与 AI 共事：教与学中的 AI Agent 实操工作坊', url: './ai-works/ai-agent-teaching-workshop/?v=clicker20261121', desc: '教师工作坊网页讲义：从认识 AI Agent 到备课、组卷、评语与家校沟通实操。支持手机翻页和电脑全屏。' },
