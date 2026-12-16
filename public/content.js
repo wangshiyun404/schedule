@@ -90,7 +90,10 @@ window.SITE = {
     { title: '中级汉语听说（A）', en: 'Intermediate Chinese Listening & Speaking A', audience: '国际学生',
       desc: '通过情境对话、任务型活动与口头报告，提升中级阶段的汉语听力理解与口语表达。', links: [{ title: '课程工作台', url: 'https://wangshiyun404.github.io/intermediate-chinese-listening-speaking-a/', desc: 'SIE2141B 教学工作台' }] },
     { title: '智慧格致：AI时代的超级个体与协同团队', en: 'AI-era Super Individuals & Collaborative Teams', audience: '全校本科生（通识）',
-      desc: '跨学科通识课。学习使用 AI 工具完成真实项目，讨论个体能力边界、团队协作方式与伦理边界的变化。', links: [{ title: '书院实践课备课资源清单', url: 'https://wangshiyun404.github.io/ai-super-individual-course/' }] },
+      desc: '跨学科通识课。学习使用 AI 工具完成真实项目，讨论个体能力边界、团队协作方式与伦理边界的变化。', links: [
+        { title: '书院实践课备课资源清单', url: 'https://wangshiyun404.github.io/ai-super-individual-course/' },
+        { title: '斯坦福 CS329Z · 智能体工程', url: 'https://wangshiyun404.github.io/schedule/ai-courses/cs329z/', desc: '中文对照讲义、课堂选读、作业与延伸阅读' }
+      ] },
     { title: '知识、大学与发展', en: 'Knowledge, University and Development', audience: '全校本科生（通识）',
       desc: '讨论大学的知识生产方式、课程结构的国际比较，以及高等教育与个人、社会发展的关系。', links: [{ title: '第11讲 课件', url: 'https://wangshiyun404.github.io/lecture-11/', desc: '全球化与信息化时代的大学' }, { title: '第12讲 课件', url: 'https://wangshiyun404.github.io/lecture-12/', desc: '中国大学发展的反思与前瞻' }, { title: '第13讲 课件', url: 'https://wangshiyun404.github.io/lecture-13/', desc: '未来大学的形态与知识使命（一）' }, { title: '第14讲 课件', url: 'https://wangshiyun404.github.io/lecture-14/', desc: '未来大学的形态与知识使命（二）' }, { title: '第15讲 课件', url: 'https://wangshiyun404.github.io/lecture-15/', desc: '未来大学的形态与知识使命（三）' }, { title: '第11&12讲 · 知识闯关', url: 'https://wangshiyun404.github.io/quiz-11-12/', desc: '配套小游戏' }, { title: '第13周 · 未来大学雷达站', url: 'https://wangshiyun404.github.io/quiz-13/', desc: '配套小游戏' }, { title: '第14周 · 大学城邦创新局', url: 'https://wangshiyun404.github.io/quiz-14/', desc: '配套小游戏' }, { title: '第15周 · 知识拼图实验室', url: 'https://wangshiyun404.github.io/quiz-15/', desc: '配套小游戏' }], past: true }
   ],
