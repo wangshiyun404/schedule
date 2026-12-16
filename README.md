@@ -14,9 +14,11 @@
 | 首页 | `public/index.html` | `public/content.js`（简介、研究方向）+ `data/schedule.json`（今日概览、本学期课程） |
 | 研究与项目 | `public/research.html` | `public/content.js` 的 `researchAreas` / `projects` / `publications` |
 | 教学 | `public/teaching.html` | `content.js` 的 `courses`（课程简介）+ 日历里的上课时间 |
+| AI 资源 | `public/builders.html` | 首页与资源页按顺序显示 AI Analysis、AI Courses |
+| 斯坦福智能体工程 | `public/ai-courses/cs329z/` | 19 讲中文网页、按原页搜索、阅读导读和课内 PDF。大文件通过 `cs329z-2026-zh` Release 下载 |
 | 日程 | `public/schedule.html` | 完全由日历自动同步（原来的日程页） |
 
-**更新网站文字只需编辑 `public/content.js`**，提交后 GitHub Actions 会自动重新发布。
+网站简介和本学期课程信息在 `public/content.js` 中维护。智能体工程译文页面中的原页编号与 `search-index.json` 中的编号对应。提交后 GitHub Actions 会自动重新发布。
 
 ## 课表与行程展示
 

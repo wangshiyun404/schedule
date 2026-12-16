@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 16 讲 · SWE-bench 与软件评测 · CS329Z</title>
+<meta name="description" content="修好一个问题，怎样检查旧功能是否正常？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="course.css">
+</head>
+<body id="top">
+<nav aria-label="课程导航"><div class="wrap bar"><a href="../../index.html">王世赟</a><span>/</span><a href="../../builders.html#ai-courses">AI 资源</a><span>/</span><a href="./#lectures">课程目录</a><a class="right" href="./#downloads">课程下载</a></div></nav>
+<main><header><div class="wrap"><div class="label">CS329Z   /   第 16 讲    ·    SWE-bench</div><h1>SWE-bench 与软件评测</h1><p>修好一个问题，怎样检查旧功能是否正常？</p><div class="links"><a href="files/talk-16.pdf">导读 PDF</a><a href="https://youtu.be/heiGKFgvJvk">原课录像 ↗</a><a href="readings.html#lec16">本讲阅读</a></div></div></header><div class="wrap talk"><h2>这场对谈讲什么？</h2><p>Carlos Jimenez、Alexander Wettig 与 JohnYang 介绍怎样把真实的故障报告变成测试题。把代码恢复到修复前，让智能体自己改，再运行测试验证结果。</p><p class="note">原课仅发布录像。点击时间可直接观看对应片段。</p><div class="clip"><a href="https://youtu.be/heiGKFgvJvk">05:36 ↗</a><span>为什么用 GitHub 的问题记录和合并请求？两者常能对应到同一个真实需求，也能追溯开发者当初怎样检验修复。</span></div><div class="clip"><a href="https://www.youtube.com/watch?v=heiGKFgvJvk&amp;t=336s">15:35 ↗</a><span>让一道题可以重做，需要重建当时的软件版本和依赖。环境本身出错时，很难判断失败究竟来自模型还是测试条件。</span></div><div class="clip"><a href="https://www.youtube.com/watch?v=heiGKFgvJvk&amp;t=935s">24:54 ↗</a><span>检查修复后的行为。原先暴露问题的测试应当通过，以前就能通过的测试也应继续通过。不同的实现可以满足同一要求。</span></div><div class="clip"><a href="https://www.youtube.com/watch?v=heiGKFgvJvk&amp;t=1494s">37:46 ↗</a><span>从评测到开发工具。模型怎样查看文件、编辑代码和得到测试反馈，会影响它能不能完成同一道题。</span></div><h2>试着给它出道题</h2><p>同一份大纲导入两次，日历就多出一条提醒。请设计两道检查，既要阻止重复添加，又要确保不同课程的提醒没有被合并。</p></div><div class="wrap pager"><a href="lecture-15.html">← 上一讲</a><a href="#top">本讲开头 ↑</a><a href="lecture-17.html">下一讲 →</a></div></main>
+<footer class="wrap">
+<p>根据 <a href="https://cs329z.stanford.edu/">斯坦福大学 CS329Z · 2026 年秋季课程</a> 公开资料译编，供学习参考，未经原课程团队审订。原课件、代码与论文归各自作者所有。日期、作业和评分均为斯坦福原课安排。</p>
+<div class="links"><a href="../../builders.html#ai-courses">返回 AI 资源</a><a href="./#lectures">课程目录</a><a href="#top">回到顶部 ↑</a></div></footer>
+</body></html>

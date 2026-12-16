@@ -7,7 +7,7 @@
 <meta name="description" content="王世赟（汕头大学）个人主页：本学期课程、AI 作品与实时同步的公开日程。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%232e6b66%27/%3E%3Crect x=%277%27 y=%279%27 width=%2718%27 height=%2715%27 rx=%272%27 fill=%27%23f6f3ec%27/%3E%3Crect x=%277%27 y=%279%27 width=%2718%27 height=%275%27 fill=%27%23b5542b%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./style.css?v=6">
-<link rel="stylesheet" href="./site.css?v=3">
+<link rel="stylesheet" href="./site.css?v=4">
 </head>
 <body class="site" data-page="home">
 <nav class="topnav"><div class="wrap">
@@ -58,31 +58,17 @@
 
 <section class="block" id="ai-resources"><div class="wrap">
   <div class="block-head"><h2>AI 资源</h2><a class="more" href="builders.html">查看全部资源 →</a></div>
-  <h3 class="entry-group">AI Analysis</h3>
+  <h3 class="entry-group" id="ai-analysis">AI Analysis</h3>
   <a class="tile link" href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer">
     <h3>Artificial Analysis</h3>
-    <p>AI 模型与服务的独立分析：比较模型能力、速度与成本，为选择模型提供参考。</p>
+    <p>比较不同 AI 模型的能力、速度和使用成本，帮助你选择适合当前任务的模型。</p>
     <span class="arrow">访问网站 ↗</span>
   </a>
-  <h3 class="entry-group">AI Builders</h3>
-  <div class="home-builders">
-    <a class="tile link" href="builders.html#ai-builders">
-      <h3>Follow Builders, Not Influencers · 微信版</h3>
-      <p>仿张咋啦 follow-builders 的思路，整理微信公众号与视频号里亲手做模型、做产品、做研究的 AI builder，以及所在团队的官方号和创业、产品视角的深度号；资讯聚合号只作对照。</p>
-      <ul class="stat-strip" id="home-builder-stats"></ul>
-      <span class="arrow">查看全部 →</span>
-    </a>
-    <div class="tile"><h3>Builder 分类一览</h3><ul class="mini-list" id="home-builder-groups"></ul></div>
-    <a class="tile link" href="builders.html#xiaozhou-report" style="grid-column:1 / -1">
-      <h3>晓舟报告 <span class="en">微信视频号</span></h3>
-      <p>分享 AI 工具、智能体和工作流的实操内容。在微信内搜索「晓舟报告」即可找到。</p>
-    </a>
-  </div>
-  <h3 class="entry-group">AI Videos</h3>
-  <a class="tile link" href="builders.html#ai-videos">
-    <h3>AI巨头们之间的资本混战，到底是个什么情况？</h3>
-    <p>小Lin说梳理 AI 巨头之间的投资关系、产业链合作与竞争。</p>
-    <span class="arrow">查看 AI Videos →</span>
+  <h3 class="entry-group" id="ai-courses">AI Courses</h3>
+  <a class="tile link" href="ai-courses/cs329z/">
+    <h3>斯坦福 CS329Z · 智能体工程 <span class="en">Engineering AI Agents</span></h3>
+    <p>从一次组会预约看懂智能体如何查资料、用工具、核对结果。这里有中文对照讲义、课堂选读、作业和延伸阅读。</p>
+    <span class="arrow">进入课程，按讲次阅读或搜索 →</span>
   </a>
 </div></section>
 
@@ -106,11 +92,7 @@
   <span><a href="teaching.html">教学</a><a href="builders.html">AI 资源</a><a href="schedule.html">日程</a><a href="mailto:wangsy@stu.edu.cn">邮件</a></span>
 </div></footer>
 <script src="./content.js?v=934bd07a8b"></script>
-<script src="./builders.js?v=3"></script>
 <script src="./calendar-model.js?v=6"></script>
 <script src="./site.js?v=7"></script>
-<script>(()=>{const B=window.BUILDERS;if(!B)return;const all=B.groups.flatMap(g=>g.items);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('home-builder-stats').innerHTML=[[all.length,'个账号'],[all.filter(i=>i.kind==='builder').length,'一线建造者'],[B.groups.length,'个分类']].map(([v,l])=>`<li><strong>${v}</strong><span>${l}</span></li>`).join('');
-document.getElementById('home-builder-groups').innerHTML=B.groups.map(g=>`<li><a href="builders.html#g-${esc(g.id)}"><b>${esc(g.title)}</b> · ${g.items.length}</a></li>`).join('');})();</script>
 </body>
 </html>
